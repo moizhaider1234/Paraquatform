@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #0a0a0f;
+  --paper: #f5f2ec;
+  --cream: #ede9e0;
+  --gold: #b8922a;
+  --gold-light: #d4a93c;
+  --gold-pale: #f0e4c0;
+  --charcoal: #1c1c24;
+  --slate: #3a3a4a;
+  --muted: #6b6b7e;
+  --border: #d4cfc4;
+  --error: #c0392b;
+  --success: #1a6b3c;
+  --white: #ffffff;
+  --shadow: 0 4px 24px rgba(10,10,15,0.12);
+  --shadow-lg: 0 12px 48px rgba(10,10,15,0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
